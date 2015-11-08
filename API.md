@@ -99,7 +99,7 @@ ms = pep.str('abc');
 
 Also can be used to introduce simple, scoped state:
 
-```
+```js
 const counter = pep.declare(() => {
     // declare some variables local to this block.
     let sum = 0;
