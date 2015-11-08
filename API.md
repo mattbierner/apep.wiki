@@ -3,6 +3,7 @@
 * [Basic Combinators](#basic-combinators) - Primitive sequencing combinators.
 * [Choice Combinators](#choice) - Randomly selecting a generator to run.
 * [Iteration Combinators](#iteration) - Running a generator multiple times.
+* [State Interaction Generators](#state-interaction) - Generators that interact with state.
 
 # Execution
 
