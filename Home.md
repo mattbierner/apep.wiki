@@ -10,5 +10,6 @@ Complete reference for all Apep public exports.
 * [[State Interaction Generators|API#state-interaction]] - Generators that interact with state.
 
 # Other
+* [[Variables|variables]] - Using vars in an generator.
 * [[User Data|user-data]] - Threading custom state through generators. 
 * [[Custom random number generator|custom-random]] - Using a custom random number function with Apep. 
