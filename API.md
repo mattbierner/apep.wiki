@@ -94,8 +94,8 @@ For most cases, `empty` is the preferred way to indicate that no value is yielde
 
 # Basic Combinators
 
-#### seq(...generators)
-#### g.seq(...generators)
+#### `seq(...generators)`
+#### `g.seq(...generators)`
 Run a sequence of generators from left to right.
 
 ```js
@@ -109,8 +109,8 @@ Any non generator arguments are wrapped in `pep.str`:
 gen.pep('a', pep.choice(...), 3) === pep.seq(pep.str('a'), pep.choice(...), pep.str(3))
 ```
 
-#### map(g, f)
-#### g.map(f)
+#### `map(g, f)`
+#### `g.map(f)`
 Map function `f` over each element produced by `p`.
 
 ```
