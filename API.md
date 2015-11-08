@@ -2,7 +2,8 @@ Complete API for Apep
 
 # Execution
 
-#### `run(g, ud, random = Math.random)`, `g.run(ud, random = Math.random)`
+#### `run(g, ud, random = Math.random)`
+#### `g.run(ud, random = Math.random)`
 Run a generator to completion, combining results into a string.
 
 * `g` - Generator to run.
