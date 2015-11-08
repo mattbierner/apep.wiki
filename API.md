@@ -119,6 +119,53 @@ p.run() === 'aabbcc';
 
 Note that `f` is run on every value produced by `g`, not on the entire result of `g`. If you need to run on the entire result of `g`, use `join` or `combine` to merge all the results into a single value first.
 
+```js
+const p = pep.join(pep.seq('a', 'b', 'c')).map(x => x + x);
+
+p.run() === 'abcabc';
+Array.from(p.begin()) === ['abc', 'abc']
 ```
 
+#### `chain(g, f)`
+#### `g.chain(f)`
+For each element produced by `p`, run function `f` and then run the generator that `f` returns.
+
+* `g` - Generator to run.
+* `f` - Function that maps values to generators
+
+```js
+const p = pep.chain(pep.seq('a', 'b', 'c'), x => pep.seq(x, x));
+
+p.run() === 'aabbcc';
+Array.from(p.begin()) === ['a', 'a', 'b', 'b', 'c', 'c']
+```
+
+Note how the yielded values in this case differ from `map`.
+
+Like with `map`, if you need to run on the entire result of `g`, use `join` or `combine` to merge all the results into a single value first.
+
+#### `combine(f, z, ...generators)`
+#### `g.combine(f, z, ...generators)`
+Left fold over the results of `generators`, combining the results with `f`. Yields only a single value.
+
+* `g` - Generator to run.
+* `f` - Function that maps values to generators
+
+```js
+const p = pep.combine(
+    (p, c) => [p, c],
+    'x',
+    pep.seq('a', pep.seq('b', 'c'), 'd'));
+
+Array.from(p.begin()) === [[[[['x', 'a'], 'b'], 'c'], 'd']]
+```
+
+#### `join(f, z, ...generators)`
+#### `g.join(f, z, ...generators)`
+Combining all results of generators into a single string value.
+
+```js
+const p = pep.join('a', pep.seq('b', 'c'), 'd');
+
+Array.from(p.begin()) === ['abcd']
 ```
