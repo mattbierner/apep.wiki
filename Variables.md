@@ -14,11 +14,11 @@ const getName = pep.get('name').map(x =>
 
 // ensure the same name is used in both cases
 const p = pep.seq(
-    'Affirmative, ', getName '. I read you.\n',
+    'Affirmative, ', getName '. I read you. ',
     'Im sorry, ' , getName, ". Im afraid I cant do that.");
 
-p.run() === "Affirmative, Alice. I read you.\n Im sorry Alice. Im afraid I cant do that."
-p.run() === "Affirmative, Dave. I read you.\n Im sorry Dave. Im afraid I cant do that."
+p.run() === "Affirmative, Alice. I read you. Im sorry Alice. Im afraid I cant do that."
+p.run() === "Affirmative, Dave. I read you. Im sorry Dave. Im afraid I cant do that."
 ```
 
 ### Setting initial vars
