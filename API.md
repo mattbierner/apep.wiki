@@ -202,6 +202,8 @@ p.run() === 'c';
 p.run() === 'b';
 ```
 
+Use `empty` to indicate the generator may choose to produce no value.
+
 #### `opt(g, prob = 0.5)`
 Mark a value as optional. Produce `g` prob * 100% of the time and nothing (1 - prob) * 100% of the time
 
@@ -213,4 +215,6 @@ p.run() === 'a';
 p.run() === 'a';
 ```
 
-Use `empty` to indicate the generator may choose to produce no value.
+# Iteration
+
+# State Interaction
