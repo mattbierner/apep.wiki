@@ -15,7 +15,7 @@ const getName = pep.get('name').map(x =>
 // ensure the same name is used in both cases
 const p = pep.seq(
     'Affirmative, ', getName '. I read you.\n',
-    'I'm sorry, ' , getName, ". I'm afraid I can't do that.");
+    'I'm sorry, ' , getName, ". I\'m afraid I can\'t do that.");
 
 p.run() === "Affirmative, Alice. I read you.\n I'm sorry Alice. I'm afraid I can't do that."
 p.run() === "Affirmative, Dave. I read you.\n I'm sorry Dave. I'm afraid I can't do that."
