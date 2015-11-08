@@ -22,7 +22,7 @@ p.run() === "Affirmative, Dave. I read you. Im sorry Dave. Im afraid I cant do t
 ```
 
 ### Setting initial vars
-How Apep stores variables in undefined, only `get`, `set`, and `modify` are guaranteed to work, so to set the value of variables before a generator is run you must use these calls:
+The specifics of how Apep stores variables in left undefined, only `get`, `set`, and `modify` are guaranteed to work. So to set the value of variables before a generator is run, you must use these calls:
 
 ```js
 const setInitialState = (g) =>
