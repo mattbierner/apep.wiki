@@ -74,8 +74,9 @@ Array.from(pep.seq('a', pep.lit(myObj), 'c')) === ['a', myObj, 'c'];
 Yields `x` as a string. `x` is converted to a string when `str` is first called.
 
 ```js
-pep.lit('abc').run() === 'abc';
-pep.lit(5).exec().next().value === 5;
+pep.str('abc').run() === 'abc';
+pep.str(5).exec().next().value === '5';
+pep.str({}).exec().next().value === '[Object object]';
 ```
 
 Note that `pep.str('')` is different from `pep.empty`. The former yield the value `''` while the latter does not yield any values.
