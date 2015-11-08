@@ -273,6 +273,9 @@ p.run() === 'b';
 
 Use `empty` to indicate the generator may choose to produce no value.
 
+#### `noop(...generators)`
+Consumes all yielded values from `generators` without yielding any values itself. Useful for updating states.
+
 #### `opt(g, prob = 0.5)`
 Mark a value as optional. Produce `g` prob * 100% of the time and nothing (1 - prob) * 100% of the time
 
@@ -360,4 +363,3 @@ Set the value of the user data. Does not yield any value.
 
 #### `modifyUd(f)`
 Modify the value of the user data object. Does not yield any value.
-
