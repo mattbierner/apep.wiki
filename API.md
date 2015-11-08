@@ -58,9 +58,7 @@ for (const x of p.begin())
 
 # Declaration
 #### `declare(self => generator)`
-Declare a generator for self reference or late bindings.
-
-This has a number of interesting applications.
+Declare a generator for self reference or late bindings. This has a number of interesting applications.
 
 Anonymous self reference:
 ```js
