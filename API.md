@@ -169,3 +169,48 @@ const p = pep.join('a', pep.seq('b', 'c'), 'd');
 
 Array.from(p.begin()) === ['abcd']
 ```
+
+# Choice
+
+#### `choice(...generators)`
+Randomly choose from along one or more generators. Each element has the same weight.
+
+```js
+const p = pep.choice('a', 'b', c);
+
+p.run() === 'c';
+p.run() === 'a';
+p.run() === 'c';
+p.run() === 'b';
+```
+
+Use `empty` to indicate the generator may choose to produce no value.
+
+#### `weightedChoice(weightMap)`
+Randomly choose from along one or more generators, each with its own relative weight.
+
+```js
+// Produce 'b' 70% of the time, 'a' 10% and 'c' 20%.
+const p = weightedChoice([
+    [0.1, 'a'],
+    [0.7, 'b'],
+    [0.2, 'c']);
+
+p.run() === 'b';
+p.run() === 'b';
+p.run() === 'c';
+p.run() === 'b';
+```
+
+#### `opt(g, prob = 0.5)`
+Mark a value as optional. Produce `g` prob * 100% of the time and nothing (1 - prob) * 100% of the time
+
+```js
+const p = pep.opt('a');
+
+p.run() === '';
+p.run() === 'a';
+p.run() === 'a';
+```
+
+Use `empty` to indicate the generator may choose to produce no value.
