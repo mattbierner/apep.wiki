@@ -1,7 +1,7 @@
 Apep supports using variables in generators. Two types are supported: global variables that are valid the entire scope of a program and closure variables that are scoped to a single generator.
 
 # Globals
-Apep maintains a set of global variables that can be accessed at any point during generator execution using [[get, set, and modify|API#state-interaction]]. There variables are scoped to the entire execution of the generator, but reset for each generator run.
+Apep maintains a set of global variables that can be accessed at any point during generator execution using [[get, set, and modify|API#state-interaction]]. There variables are scoped to the entire execution of the generator, but reset for each generator run. The variable storage map is immutable but the stored values do not necessarily have to be.
 
 ```js
 const names = pep.choice('Alice', 'Dave');
