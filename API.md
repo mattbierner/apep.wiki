@@ -81,7 +81,7 @@ pep.str({}).exec().next().value === '[Object object]';
 
 Note that `pep.str('')` or `pep.str()` is different from `pep.empty`. The former yield the value `''` while the latter does not yield any values.
 
-#### empty
+#### `empty`
 Generator that does not yield any values. This can be used with `choice` to add the possibility that nothing will be output.
 
 ```js
@@ -90,3 +90,35 @@ Array.from(p.begin()) === ['a', 'b'];
 ```
 
 For most cases, `empty` is the preferred way to indicate that no value is yielded, rather than `pep.str('')`. 
+
+
+# Basic Combinators
+
+#### seq(...generators)
+#### g.seq(...generators)
+Run a sequence of generators from left to right.
+
+```js
+const p = pep.seq(pep.str('a'), pep.str('bc'), pep.str('c'));
+Array.from(p.begin()) === ['a', 'bc', 'd'];
+```
+
+Any non generator arguments are wrapped in `pep.str`:
+
+```js
+gen.pep('a', pep.choice(...), 3) === pep.seq(pep.str('a'), pep.choice(...), pep.str(3))
+```
+
+#### map(g, f)
+#### g.map(f)
+Map function `f` over each element produced by `p`.
+
+```
+
+``
+
+Note that `f` is run on every value produced by `g`, not on the entire result of `g`. If you need to run on the entire result of `g`, use `join` or `combine` to merge all the results into a single value first.
+
+```
+
+```
