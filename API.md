@@ -44,8 +44,48 @@ Begin the execution of a generator. Returns a Javascript iterator.
 
 Values are lazily produced. Javascript iterators are stateful, so you can only iterate over the result of `begin` once. 
 
-```
+```js
 const p = pep.seq('a', 'b', 'c');
 for (const x of p.begin())
     console.log(x);
 ```
+
+# Basic Generators
+
+#### `lit(x)`
+Yields `x`.
+
+```js
+pep.lit('abc').run() === 'abc';
+pep.lit(5).exec().next().value === 5;
+```
+
+Use `lit` to force a generator to yield a non string value.
+
+```js
+// Normally, `seq` will attempt to convert `myObj` to a string.
+Array.from(pep.seq('a', myObj, 'c')) === ['a', '[Object object]', 'c'];
+
+// But `lit`forces the object to be treated as a literal value.
+Array.from(pep.seq('a', pep.lit(myObj), 'c')) === ['a', myObj, 'c'];
+```
+
+#### `str(x)`
+Yields `x` as a string. `x` is converted to a string when `str` is first called.
+
+```js
+pep.lit('abc').run() === 'abc';
+pep.lit(5).exec().next().value === 5;
+```
+
+Note that `pep.str('')` is different from `pep.empty`. The former yield the value `''` while the latter does not yield any values.
+
+#### empty
+Generator that does not yield any values. This can be used with `choice` to add the possibility that nothing will be output.
+
+```js
+const p = pep.seq('a', pep.empty, 'b');
+Array.from(p.begin()) === ['a', 'b'];
+```
+
+For most cases, `empty` is the preferred way to indicate that no value is yielded, rather than `str('')`. 
