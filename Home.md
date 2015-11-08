@@ -1,7 +1,7 @@
 # [[API|API]]
 Complete reference for all Apep public exports.
 
-* [Execution|API#execution]] - Running generators.
+* [[Execution|API#execution]] - Running generators.
 * [[Declaration|API#declaration]] - Declaring a generator for forward and self reference.
 * [[Value Generators|API#value-generators]] - Basic generators that produce a value.
 * [[Basic Combinators|API#basic-combinators]] - Primitive sequencing combinators.
