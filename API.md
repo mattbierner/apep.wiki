@@ -1,5 +1,6 @@
 * [Execution](#execution) - Running generators
 * [Value Generators](#value-generators) - Basic generators that produce a value.
+* [Basic Combinators](#basic-combinators) - Primitive sequencing combinators.
 * [Choice Combinators](#choice) - Randomly selecting a generator to run.
 * [Iteration Combinators](#iteration) - Running a generator multiple times.
 
