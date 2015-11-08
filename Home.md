@@ -1,5 +1,5 @@
 # [[API|API]]
-Complete reference for all Apep public exports.
+Apep public exports.
 
 * [[Execution|API#execution]] - Running generators.
 * [[Declaration|API#declaration]] - Declaring a generator for forward and self reference.
