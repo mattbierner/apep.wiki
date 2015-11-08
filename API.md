@@ -1,4 +1,5 @@
-* [Execution](#execution) - Running generators
+* [Execution](#execution) - Running generators.
+* [Declaration](#declaration) - Declaring a generator for forward and self reference.
 * [Value Generators](#value-generators) - Basic generators that produce a value.
 * [Basic Combinators](#basic-combinators) - Primitive sequencing combinators.
 * [Choice Combinators](#choice) - Randomly selecting a generator to run.
@@ -55,8 +56,71 @@ for (const x of p.begin())
     console.log(x);
 ```
 
-# Value Generators
+# Declaration
+#### `declare(self => generator)`
+Declare a generator for self reference or late bindings.
 
+This has a number of interesting applications.
+
+Anonymous self reference:
+```js
+// Yield 'a' followed by one or more 'b's.
+// In practice, use `many1` for this.
+const p = pep.seq('a', pep.declare(self => gen.seq('b', self)));
+```
+
+Use of generators before they are declared:
+
+```js
+// this expands to `pep.seq(undefined, self)`
+// since `m` is not defined yet.
+let ms = pep.seq(m, self);
+
+// But we fix this with `declare`.
+let ms = pep.declare(() =>
+    pep.seq(m, self));
+   
+// And then define `m` later
+const m = gen.lit('m');
+```
+
+Forward declaration: 
+
+```js
+// Declare that the some generator `ms` will exist.
+let ms = pep.declare(() => ms);
+
+// Use `ms` in any expression.
+const p = pep.seq('a', ms);
+
+...
+
+// Actually define `ms` sometime later.
+ms = pep.str('abc');
+```
+
+Also can be used to introduce simple, scoped state:
+
+```
+const counter = pep.declare(() => {
+    // declare some variables local to this block.
+    let sum = 0;
+
+    return pep.seq(
+        pep.seq(pep.lit(1), pep.lit(2), pep.lit(3))
+            .map(x => {
+                // Update the state in an expression.
+                sum += i;
+                return x;
+            }),
+        // and use the state sometime later.
+        // Declare is used to make sure the current value of `i` is
+        // always returned.
+        pep.declare(() => gen.lit(i)));
+});
+```
+
+# Value Generators
 #### `lit(x)`
 Yields `x`.
 
@@ -214,6 +278,9 @@ Use `empty` to indicate the generator may choose to produce no value.
 #### `opt(g, prob = 0.5)`
 Mark a value as optional. Produce `g` prob * 100% of the time and nothing (1 - prob) * 100% of the time
 
+* `g` - Generator.
+* `prob` - value between [0, 1] that `g` will be run. 1 means that `g` is run infinity, while 0 means that `g` is never run. 
+
 ```js
 const p = pep.opt('a');
 
@@ -223,5 +290,76 @@ p.run() === 'a';
 ```
 
 # Iteration
+#### `many(g, prob = 0.5)`
+Run `g` zero or more times.
+
+* `g` - Generator.
+* `prob` - At each step, what is the probability that `g` is run. 1 means that `g` is run infinity, while 0 means that `g` is never run. 
+
+```js
+const p = pep.many(pep.seq('a', 'b'));
+
+p.run() === 'abab';
+p.run() === '';
+p.run() === 'ab';
+
+Array.from(p.begin()) === ['a', 'b', 'a', 'b', 'a', 'b'];
+```
+
+#### `many1(g, prob = 0.5)`
+Run `g` one or more times. Same behavior as many expect `prob` only applies after the first value is produced.
+
+
+```js
+const p = pep.many1(pep.seq('a', 'b'));
+
+p.run() === 'abab';
+p.run() === 'ab';
+p.run() === 'abab';
+
+Array.from(p.begin()) === ['a', 'b', 'a', 'b', 'a', 'b'];
+```
+
 
 # State Interaction
+#### `get(name, def ='')`
+Lookup a stored variable.
+
+* `name` - Key of the var.
+* `def` - Value returned if the variable does not exist.
+
+#### `set(name, value)`
+Set the value of a stored variable. Does not yield any value.
+
+* `name` - Key of the var.
+* `value` - New Value to store.
+
+```js
+const p = pep.seq('a', pep.set('x', 10), 'b', pep.get('x'), 'c');
+
+p.run() === 'ab10c'
+```
+
+#### `modify(name, f)`
+Update the value of a stored variable. Does not yield any value.
+
+* `name` - Key of the var.
+* `f` - Function mapping old value to new value. Called with undefined if value was previously not set.
+
+
+#### `getUd`
+Yield the current user data object.
+
+```js
+const p = pep.seq('a', pep.getUd, 'c');
+
+p.run('b') === 'abc';
+p.run(123) === 'a123c';
+``
+
+#### `setUd(ud)`
+Set the value of the user data. Does not yield any value.
+
+#### `modifyUd(f)`
+Modify the value of the user data object. Does not yield any value.
+
