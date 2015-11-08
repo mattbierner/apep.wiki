@@ -50,7 +50,7 @@ for (const x of p.begin())
     console.log(x);
 ```
 
-# Basic Generators
+# Value Generators
 
 #### `lit(x)`
 Yields `x`.
@@ -79,7 +79,7 @@ pep.str(5).exec().next().value === '5';
 pep.str({}).exec().next().value === '[Object object]';
 ```
 
-Note that `pep.str('')` is different from `pep.empty`. The former yield the value `''` while the latter does not yield any values.
+Note that `pep.str('')` or `pep.str()` is different from `pep.empty`. The former yield the value `''` while the latter does not yield any values.
 
 #### empty
 Generator that does not yield any values. This can be used with `choice` to add the possibility that nothing will be output.
@@ -89,4 +89,4 @@ const p = pep.seq('a', pep.empty, 'b');
 Array.from(p.begin()) === ['a', 'b'];
 ```
 
-For most cases, `empty` is the preferred way to indicate that no value is yielded, rather than `str('')`. 
+For most cases, `empty` is the preferred way to indicate that no value is yielded, rather than `pep.str('')`. 
