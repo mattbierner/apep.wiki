@@ -230,8 +230,8 @@ const p = pep.combine(
 Array.from(p.begin()) === [[[[['x', 'a'], 'b'], 'c'], 'd']]
 ```
 
-#### `join(f, z, ...generators)`
-#### `g.join(f, z, ...generators)`
+#### `join(...generators)`
+#### `g.join(...generators)`
 Combining all results of generators into a single string value.
 
 ```js
