@@ -63,8 +63,8 @@ Declare a generator for self reference or late bindings. This has a number of in
 Anonymous self reference:
 ```js
 // Yield 'a' followed by one or more 'b's.
-// In practice, use `many1` for this.
-const p = pep.seq('a', pep.declare(self => gen.seq('b', self)));
+// In practice, use `many` for this.
+const p = pep.seq('a', pep.declare(self => gen.opt(gen.seq('b', self))));
 ```
 
 Use of generators before they are declared:
