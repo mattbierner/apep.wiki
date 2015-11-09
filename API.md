@@ -124,7 +124,7 @@ Yields `x`.
 
 ```js
 pep.lit('abc').run() === 'abc';
-pep.lit(5).exec().next().value === 5;
+pep.lit(5).begin().next().value === 5;
 ```
 
 Use `lit` to force a generator to yield a non string value.
@@ -142,8 +142,8 @@ Yields `x` as a string. `x` is converted to a string when `str` is first called.
 
 ```js
 pep.str('abc').run() === 'abc';
-pep.str(5).exec().next().value === '5';
-pep.str({}).exec().next().value === '[Object object]';
+pep.str(5).begin().next().value === '5';
+pep.str({}).begin().next().value === '[Object object]';
 ```
 
 Note that `pep.str('')` or `pep.str()` is different from `pep.empty`. The former yield the value `''` while the latter does not yield any values.
