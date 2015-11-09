@@ -64,7 +64,7 @@ Anonymous self reference:
 ```js
 // Yield 'a' followed by one or more 'b's.
 // In practice, use `many` for this.
-const p = pep.seq('a', pep.declare(self => gen.opt(gen.seq('b', self))));
+const p = pep.seq('a', pep.declare(self => gen.seq('b', gen.opt(self))));
 ```
 
 Use of generators before they are declared:
