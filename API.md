@@ -279,8 +279,7 @@ Use `empty` to indicate the generator may choose to produce no value.
 Consumes all yielded values from `generators` without yielding any values itself. Useful for updating states.
 
 #### `opt(g, prob = 0.5)`
-Mark a value as optional. Produce `g` prob * 100% of the time and nothing (1 - prob) * 100% of the time
-
+Mark a value as optional. 
 * `g` - Generator.
 * `prob` - value between [0, 1] that `g` will be run. 1 means that `g` is run infinity, while 0 means that `g` is never run. 
 
@@ -297,7 +296,7 @@ p.run() === 'a';
 Run `g` zero or more times.
 
 * `g` - Generator.
-* `prob` - At each step, what is the probability that `g` is run. 1 means that `g` is run infinity, while 0 means that `g` is never run. 
+* `prob` - Number between [0, 1] that `g` will be run. At each step, what is the probability that `g` is run. 1 means that `g` is run infinity, while 0 means that `g` is never run. 
 
 ```js
 const p = pep.many(pep.seq('a', 'b'));
@@ -310,8 +309,7 @@ Array.from(p.begin()) === ['a', 'b', 'a', 'b', 'a', 'b'];
 ```
 
 #### `many1(g, prob = 0.5)`
-Run `g` one or more times. Same behavior as many expect `prob` only applies after the first value is produced.
-
+Run `g` one or more times. Same behavior as `many` expect `prob` only applies after the first value is produced.
 
 ```js
 const p = pep.many1(pep.seq('a', 'b'));
