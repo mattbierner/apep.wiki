@@ -184,7 +184,7 @@ Map function `f` over each element produced by `p`.
 const p = pep.seq('a', 'b', 'c').map(x => x + x);
 
 p.run() === 'aabbcc';
-``
+```
 
 Note that `f` is run on every value produced by `g`, not on the entire result of `g`. If you need to run on the entire result of `g`, use `join` or `combine` to merge all the results into a single value first.
 
