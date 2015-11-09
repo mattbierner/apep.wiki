@@ -296,7 +296,7 @@ p.run() === 'a';
 Run `g` zero or more times.
 
 * `g` - Generator.
-* `prob` - Number between [0, 1] that `g` will be run. At each step, what is the probability that `g` is run. 1 means that `g` is run infinity, while 0 means that `g` is never run. 
+* `prob` - Number between [0, 1] that `g` will be run at each step. 1 means that `g` is run infinity, while 0 means that `g` is never run. 
 
 ```js
 const p = pep.many(pep.seq('a', 'b'));
