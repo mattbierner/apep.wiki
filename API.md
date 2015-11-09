@@ -181,18 +181,19 @@ gen.pep('a', pep.choice(...), 3) === pep.seq(pep.str('a'), pep.choice(...), pep.
 Map function `f` over each element produced by `p`.
 
 ```js
-const p = pep.seq('a', 'b', 'c').map(x => x + x);
+const p = pep.seq('a', 'b', 'c').map(x => x + x)
 
-p.run() === 'aabbcc';
+p.run() === 'aabbcc'
+Array.from(p.begin()) === ['aa', 'bb', 'cc']
 ```
 
 Note that `f` is run on every value produced by `g`, not on the entire result of `g`. If you need to run on the entire result of `g`, use `join` or `combine` to merge all the results into a single value first.
 
 ```js
-const p = pep.join(pep.seq('a', 'b', 'c')).map(x => x + x);
+const p = pep.join(pep.seq('a', 'b', 'c')).map(x => x + x)
 
-p.run() === 'abcabc';
-Array.from(p.begin()) === ['abc', 'abc']
+p.run() === 'abcabc'
+Array.from(p.begin()) === ['abcabc']
 ```
 
 #### `chain(g, f)`
