@@ -220,6 +220,7 @@ Left fold over the results of `generators`, combining the results with `f`. Yiel
 
 * `g` - Generator to run.
 * `f` - Function that maps values to generators
+* `z` - Initial value.
 
 ```js
 const p = pep.combine(
