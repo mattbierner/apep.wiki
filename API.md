@@ -64,7 +64,7 @@ Anonymous self reference:
 ```js
 // Yield 'a' followed by one or more 'b's.
 // In practice, use `many1` for this.
-const p = pep.seq('a', pep.declare(self => gen.seq('b', gen.opt(self))));
+const p = pep.seq('a', pep.declare(self => pep.seq('b', pep.opt(self))));
 ```
 
 Use of generators before they are declared:
@@ -79,7 +79,7 @@ let ms = pep.declare(() =>
     pep.seq(m, self));
    
 // And then define `m` later
-const m = gen.lit('m');
+const m = pep.lit('m');
 ```
 
 Forward declaration: 
@@ -114,7 +114,7 @@ const counter = pep.declare(() => {
         // and use the state sometime later.
         // Declare is used to make sure the current value of `i` is
         // always returned.
-        pep.declare(() => gen.lit(i)));
+        pep.declare(() => pep.lit(i)));
 });
 ```
 
@@ -173,7 +173,7 @@ Array.from(p.begin()) === ['a', 'bc', 'd'];
 Any non generator arguments are wrapped in `pep.str`:
 
 ```js
-gen.pep('a', pep.choice(...), 3) === pep.seq(pep.str('a'), pep.choice(...), pep.str(3))
+pep.seq('a', pep.choice(...), 3) === pep.seq(pep.str('a'), pep.choice(...), pep.str(3))
 ```
 
 #### `map(g, f)`
