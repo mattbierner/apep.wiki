@@ -356,7 +356,7 @@ const p = pep.seq('a', pep.getUd, 'c');
 
 p.run('b') === 'abc';
 p.run(123) === 'a123c';
-``
+```
 
 #### `setUd(ud)`
 Set the value of the user data. Does not yield any value.
