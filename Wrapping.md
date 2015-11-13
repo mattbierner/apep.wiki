@@ -50,8 +50,11 @@ const title = [action, 'on', person];
 This only works if `action` and `title` are used in specific ways:
 
 ```js
+pep.chain(title, x => ...)   // ok
+title.chain(x => ...)   // CRASH
+
 pep.map(title, x => ...)   // ok
-title.map(x => ...)   // CRASH
+title.map(x => ...)   // Not what you expect, calls `Array.prototype.map` instead of `pep.map`
 
 Array.from(pep.begin(title)))   // OK
 Array.from(title)   // Not what you expect
