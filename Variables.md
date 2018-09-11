@@ -10,7 +10,7 @@ const names = pep.choice('Alice', 'Dave');
 const getName = pep.get('name').map(x =>
     x === undefined
         ? names.chain(name => pep.seq(pep.set('name', name), pep.lit(name)))
-        :pep.lit(x));
+        : pep.lit(x));
 
 // ensure the same name is used in both cases
 const p = pep.seq(
